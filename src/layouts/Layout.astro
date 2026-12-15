@@ -13,7 +13,7 @@ interface Props {
 const { title, description } = Astro.props;
 // Prévia de link (WhatsApp, redes): título e texto curtos
 const shareTitle = site.name;
-const shareDescription = 'Contabilidade com atendimento direto dos sócios.';
+const shareDescription = 'Abertura de empresas, MEI, folha de pagamento e Imposto de Renda.';
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const ogImage = new URL(asset('og.jpg?v=2'), Astro.site).href;
 // Prévias (GitHub Pages) não devem ser indexadas enquanto houver dados [CONFIRMAR]
