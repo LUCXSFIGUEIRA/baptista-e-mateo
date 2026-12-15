@@ -25,6 +25,7 @@ const schema = {
   image: ogImage,
   logo: new URL(asset('logo/leao-dourado.svg'), Astro.site).href,
   telephone: site.phoneE164,
+  foundingDate: site.desde,
   address: {
     '@type': 'PostalAddress',
     streetAddress: site.address.street,
