@@ -1,10 +1,14 @@
 ---
 // Leão da marca, vetorizado a partir das artes do Instagram. Definido uma vez e reutilizado via <use>.
+// Sem fill no path: cada uso define fill/stroke (herdados do <use>).
 import d from '../assets/logo/leao-path.txt?raw';
 import viewBox from '../assets/logo/viewbox.txt?raw';
 ---
 <svg width="0" height="0" class="absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <path id="bm-leao-path" fill-rule="evenodd" pathLength="1" d={d.trim()} />
+  </defs>
   <symbol id="bm-leao" viewBox={viewBox.trim()}>
-    <path fill="currentColor" fill-rule="evenodd" d={d.trim()} />
+    <use href="#bm-leao-path" />
   </symbol>
 </svg>

@@ -59,14 +59,57 @@ export function init() {
     items.forEach((el) => el.classList.add('is-in'));
   });
 
-  // Parallax sutil na imagem do hero
-  const heroImg = document.querySelector('[data-parallax]');
-  if (heroImg) {
-    gsap.fromTo(heroImg, { yPercent: 0 }, {
-      yPercent: 14,
+  // Hero: leão sobe e cresce levemente no scroll, texto se afasta
+  const heroLion = document.querySelector('[data-parallax]');
+  if (heroLion) {
+    gsap.to(heroLion, {
+      yPercent: -10,
+      scale: 1.06,
       ease: 'none',
       scrollTrigger: { trigger: '#inicio', start: 'top top', end: 'bottom top', scrub: true },
     });
+  }
+  const heroText = document.querySelector('[data-hero-text]');
+  if (heroText) {
+    gsap.to(heroText, {
+      yPercent: -12,
+      opacity: 0.2,
+      ease: 'none',
+      scrollTrigger: { trigger: '#inicio', start: 'top top', end: 'bottom top', scrub: true },
+    });
+  }
+
+  // Leão acompanha o ponteiro (desktop)
+  const tilt = document.querySelector<HTMLElement>('[data-lion-tilt]');
+  if (tilt && window.matchMedia('(pointer: fine)').matches) {
+    const rx = gsap.quickTo(tilt, 'rotationY', { duration: 0.9, ease: 'power3.out' });
+    const ry = gsap.quickTo(tilt, 'rotationX', { duration: 0.9, ease: 'power3.out' });
+    const tx = gsap.quickTo(tilt, 'x', { duration: 0.9, ease: 'power3.out' });
+    gsap.set(tilt, { transformPerspective: 900 });
+    document.querySelector('#inicio')?.addEventListener('pointermove', (e) => {
+      const ev = e as PointerEvent;
+      const nx = ev.clientX / window.innerWidth - 0.5;
+      const ny = ev.clientY / window.innerHeight - 0.5;
+      rx(nx * 14);
+      ry(-ny * 10);
+      tx(nx * 18);
+    });
+  }
+
+  // Palavras alternando no título (mostra para quem é o serviço)
+  const rotator = document.querySelector<HTMLElement>('[data-rotator]');
+  if (rotator) {
+    const words = Array.from(rotator.children) as HTMLElement[];
+    let i = 0;
+    setInterval(() => {
+      if (document.hidden) return;
+      const cur = words[i];
+      i = (i + 1) % words.length;
+      const next = words[i];
+      cur.classList.add('rot-out');
+      next.classList.remove('rot-hidden', 'rot-out');
+      setTimeout(() => { cur.classList.remove('rot-out'); cur.classList.add('rot-hidden'); }, 800);
+    }, 2600);
   }
 
   // Contadores (só números reais; placeholders ficam estáticos)

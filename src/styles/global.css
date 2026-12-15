@@ -168,24 +168,57 @@ html.lenis, html.lenis body { height: auto; }
     from { transform: translateY(28px); }
     to { transform: none; }
   }
-  /* Leão do hero: revela de baixo para cima e flutua de leve */
-  .lion-in { animation: lion-in 1.4s var(--ease-out-expo) 0.15s both; }
-  @keyframes lion-in {
-    from { clip-path: inset(100% 0 0 0); transform: translateY(24px) scale(0.96); }
-    to { clip-path: inset(0 0 0 0); transform: none; }
+  /* Leão do hero: traço dourado se desenha, ouro preenche, brilho passa */
+  .lion-art .lion-stroke {
+    display: inline;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: lion-draw 2.2s cubic-bezier(0.65, 0, 0.35, 1) 0.2s forwards, lion-stroke-out 0.9s ease 2.3s forwards;
   }
-  .lion-float > svg { animation: lion-float 7s ease-in-out 1.6s infinite; }
+  .lion-fill { animation: lion-fill 1.3s var(--ease-out-expo) 1.5s both; }
+  .lion-shine { animation: lion-shine 7s ease-in-out 2.6s infinite; }
+  .lion-art { animation: lion-float 8s ease-in-out 3s infinite; }
+  @keyframes lion-draw { to { stroke-dashoffset: 0; } }
+  @keyframes lion-stroke-out { to { opacity: 0; } }
+  @keyframes lion-fill {
+    from { opacity: 0; transform: scale(0.985); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes lion-shine {
+    0% { transform: translateX(0) skewX(-18deg); }
+    22%, 100% { transform: translateX(380px) skewX(-18deg); }
+  }
   @keyframes lion-float {
     0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-8px); }
+    50% { transform: translateY(-10px); }
+  }
+  .garra-risco path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: lion-draw 0.9s var(--ease-out-expo) 1.1s forwards; }
+  .btn-shine::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / 0.45) 50%, transparent 65%);
+    background-size: 250% 100%;
+    background-position: 130% 0;
+    animation: btn-shine 5s ease-in-out 3s infinite;
+    pointer-events: none;
+  }
+  @keyframes btn-shine {
+    0% { background-position: 130% 0; }
+    25%, 100% { background-position: -30% 0; }
   }
   .hero-ring-dash { animation: ring-spin 90s linear infinite; }
   .hero-ring { animation: ring-breathe 6s ease-in-out infinite; }
-  @keyframes ring-spin { to { transform: translate(-50%, -50%) rotate(360deg); } }
+  /* Tailwind 4 posiciona com a propriedade `translate`; aqui só rotação/escala */
+  @keyframes ring-spin { to { transform: rotate(360deg); } }
   @keyframes ring-breathe {
-    0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
-    50% { transform: translate(-50%, -50%) scale(1.04); opacity: 0.6; }
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.04); opacity: 0.6; }
   }
+  .marquee { animation: marquee 38s linear infinite; }
+  .marquee:hover { animation-play-state: paused; }
+  @keyframes marquee { to { transform: translateX(-50%); } }
   .fab-in { animation: fab-in 0.9s var(--ease-spring) 0.8s backwards; }
   @keyframes fab-in {
     from { transform: translateY(5rem) scale(0.7); opacity: 0; }
@@ -207,6 +240,25 @@ html.lenis, html.lenis body { height: auto; }
     to { transform: scale(1.6); opacity: 0; }
   }
 }
+
+/* Títulos de seção na serifa romana da marca (mesma do logo) */
+main h2 {
+  font-family: var(--font-brand);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1.14;
+  font-size: clamp(1.7rem, 1.1rem + 2.2vw, 2.55rem);
+}
+
+/* Estado estático (sem animação): leão já preenchido, traço e brilho ocultos */
+.lion-stroke { display: none; }
+.lion-fill { transform-box: fill-box; transform-origin: center; }
+.lion-shine { transform: translateX(380px) skewX(-18deg); }
+
+/* Palavras alternando no título */
+.rot-word { transition: transform 0.75s var(--ease-out-expo), opacity 0.75s var(--ease-out-expo); }
+.rot-word.rot-hidden { opacity: 0; transform: translateY(105%); }
+.rot-word.rot-out { opacity: 0; transform: translateY(-105%); }
 
 /* Estados iniciais das animações só existem quando o JS de motion carregou */
 html.motion [data-reveal]:not(.is-in) { opacity: 0; transform: translateY(32px); }
