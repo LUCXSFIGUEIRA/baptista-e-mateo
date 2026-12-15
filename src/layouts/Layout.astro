@@ -28,6 +28,7 @@ const schema = {
   foundingDate: site.desde,
   legalName: site.razaoSocial,
   taxID: site.cnpj,
+  identifier: { '@type': 'PropertyValue', propertyID: 'CRC', value: site.crc },
   address: {
     '@type': 'PostalAddress',
     streetAddress: site.address.street,

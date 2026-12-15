@@ -24,6 +24,7 @@ export const site = {
   desde: '2023',
   razaoSocial: 'Baptista e Mateo Contabilidade LTDA',
   cnpj: '49.919.944/0001-56',
+  crc: '2SP046550',
   hours: '[CONFIRMAR: horário de atendimento]',
   partners: ['João Paulo Baptista', 'Feliphe Mateo'],
   // WhatsApp direto de cada sócio
