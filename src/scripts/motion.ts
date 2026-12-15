@@ -62,9 +62,8 @@ export function init() {
   // Parallax sutil na imagem do hero
   const heroImg = document.querySelector('[data-parallax]');
   if (heroImg) {
-    gsap.fromTo(heroImg, { yPercent: -4, scale: 1.08 }, {
-      yPercent: 6,
-      scale: 1.08,
+    gsap.fromTo(heroImg, { yPercent: 0 }, {
+      yPercent: 14,
       ease: 'none',
       scrollTrigger: { trigger: '#inicio', start: 'top top', end: 'bottom top', scrub: true },
     });

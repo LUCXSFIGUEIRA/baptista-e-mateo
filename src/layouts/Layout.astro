@@ -3,6 +3,7 @@ import '../styles/global.css';
 import outfitLatin from '@fontsource-variable/outfit/files/outfit-latin-wght-normal.woff2?url';
 import { site } from '../data/site';
 import { asset } from '../data/paths';
+import LogoSymbol from '../components/LogoSymbol.astro';
 
 interface Props {
   title: string;
@@ -22,7 +23,7 @@ const schema = {
   description: site.description,
   url: canonical,
   image: ogImage,
-  logo: new URL(asset('apple-touch-icon.png'), Astro.site).href,
+  logo: new URL(asset('logo/leao-dourado.svg'), Astro.site).href,
   telephone: site.phoneE164,
   address: {
     '@type': 'PostalAddress',
@@ -50,7 +51,8 @@ const schema = {
     <link rel="canonical" href={canonical} />
     <meta name="theme-color" content="#03092b" />
     <meta name="robots" content={noindex ? 'noindex, nofollow' : 'index, follow'} />
-    <link rel="icon" type="image/png" href={asset('favicon.png')} />
+    <link rel="icon" type="image/svg+xml" href={asset('favicon.svg')} />
+    <link rel="icon" type="image/png" sizes="48x48" href={asset('favicon.png')} />
     <link rel="apple-touch-icon" href={asset('apple-touch-icon.png')} />
     <link rel="preload" href={outfitLatin} as="font" type="font/woff2" crossorigin />
 
@@ -83,6 +85,7 @@ const schema = {
     </script>
   </head>
   <body class="grain overflow-x-hidden">
+    <LogoSymbol />
     <a href="#conteudo" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-gold-500 focus:px-5 focus:py-3 focus:text-navy-950">Pular para o conteúdo</a>
     <slot />
     <script>

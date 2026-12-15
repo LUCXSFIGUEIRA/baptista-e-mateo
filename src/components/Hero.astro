@@ -1,7 +1,6 @@
 ---
-import { Picture } from 'astro:assets';
-import leao from '../assets/leao.jpg';
 import Icon from './Icon.astro';
+import LogoMark from './LogoMark.astro';
 import { wa, msgs } from '../data/site';
 ---
 <section id="inicio" class="relative isolate overflow-hidden pt-24 pb-16 md:pt-28 md:pb-24 lg:min-h-[100dvh] lg:pt-32">
@@ -38,24 +37,23 @@ import { wa, msgs } from '../data/site';
     <div class="hero-in relative mx-auto w-full max-w-md lg:max-w-none" style="--i:2">
       <!-- Moldura dupla: casca externa + núcleo -->
       <div class="rounded-[2rem] bg-ink/[0.04] p-2 ring-1 ring-ink/10">
-        <div class="relative aspect-[4/5] overflow-hidden rounded-[calc(2rem-0.5rem)] bg-navy-850 sm:aspect-[5/5] lg:aspect-[4/5]">
-          <Picture
-            src={leao}
-            formats={['avif', 'webp']}
-            alt="Leão, símbolo da Baptista & Mateo Contabilidade"
-            widths={[420, 560]}
-            pictureAttributes={{ class: 'block h-full w-full' }}
-            sizes="(min-width: 1024px) 40vw, (min-width: 640px) 28rem, 92vw"
-            loading="eager"
-            fetchpriority="high"
-            class="h-full w-full object-cover object-[50%_30%] will-change-transform"
-            data-parallax
-          />
-          <div class="absolute inset-0 bg-[linear-gradient(180deg,transparent_45%,rgb(3_9_43/0.92))]"></div>
-          <div class="absolute inset-x-0 bottom-0 p-6 md:p-8">
-            <p class="font-brand text-2xl font-semibold tracking-[0.04em] text-ink md:text-[1.7rem]">Baptista &amp; Mateo</p>
-            <p class="mt-1 text-sm text-mist">Nosso compromisso é com o seu sucesso.</p>
+        <div class="relative flex aspect-[4/5] flex-col items-center justify-center overflow-hidden rounded-[calc(2rem-0.5rem)] bg-[radial-gradient(120%_80%_at_50%_38%,var(--color-navy-800),var(--color-navy-900)_70%)] px-6 sm:aspect-square lg:aspect-[4/5]">
+          <!-- anéis decorativos -->
+          <div aria-hidden="true" class="pointer-events-none absolute left-1/2 top-[42%] -translate-x-1/2 -translate-y-1/2">
+            <span class="hero-ring absolute left-1/2 top-1/2 size-[19rem] -translate-x-1/2 -translate-y-1/2 rounded-full border border-gold-500/20 md:size-[24rem]"></span>
+            <span class="hero-ring-dash absolute left-1/2 top-1/2 size-[25rem] -translate-x-1/2 -translate-y-1/2 rounded-full border border-dashed border-gold-500/15 md:size-[31rem]"></span>
+            <span class="absolute left-1/2 top-1/2 size-[13rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgb(191_142_50/0.22),transparent)] md:size-[17rem]"></span>
           </div>
+
+          <div data-parallax class="relative flex flex-col items-center">
+            <div class="lion-in lion-float">
+              <LogoMark class="h-auto w-[10.5rem] text-gold-500 drop-shadow-[0_18px_40px_rgb(2_7_36/0.6)] md:w-[13.5rem]" label="Leão, símbolo da Baptista & Mateo Contabilidade" />
+            </div>
+            <p class="hero-in mt-8 whitespace-nowrap font-brand text-[1.65rem] font-semibold tracking-[0.05em] text-ink md:text-[2.1rem]" style="--i:4">Baptista &amp; Mateo</p>
+            <p class="hero-in mt-2 text-[0.72rem] font-medium uppercase tracking-[0.42em] text-gold-400 md:text-[0.8rem]" style="--i:5">Contabilidade</p>
+          </div>
+
+          <p class="absolute inset-x-0 bottom-6 text-center text-sm text-mist md:bottom-8">Nosso compromisso é com o seu sucesso.</p>
         </div>
       </div>
     </div>

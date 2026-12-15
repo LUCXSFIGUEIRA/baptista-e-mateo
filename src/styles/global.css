@@ -168,6 +168,24 @@ html.lenis, html.lenis body { height: auto; }
     from { transform: translateY(28px); }
     to { transform: none; }
   }
+  /* Leão do hero: revela de baixo para cima e flutua de leve */
+  .lion-in { animation: lion-in 1.4s var(--ease-out-expo) 0.15s both; }
+  @keyframes lion-in {
+    from { clip-path: inset(100% 0 0 0); transform: translateY(24px) scale(0.96); }
+    to { clip-path: inset(0 0 0 0); transform: none; }
+  }
+  .lion-float > svg { animation: lion-float 7s ease-in-out 1.6s infinite; }
+  @keyframes lion-float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+  .hero-ring-dash { animation: ring-spin 90s linear infinite; }
+  .hero-ring { animation: ring-breathe 6s ease-in-out infinite; }
+  @keyframes ring-spin { to { transform: translate(-50%, -50%) rotate(360deg); } }
+  @keyframes ring-breathe {
+    0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+    50% { transform: translate(-50%, -50%) scale(1.04); opacity: 0.6; }
+  }
   .fab-in { animation: fab-in 0.9s var(--ease-spring) 0.8s backwards; }
   @keyframes fab-in {
     from { transform: translateY(5rem) scale(0.7); opacity: 0; }

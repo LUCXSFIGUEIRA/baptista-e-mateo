@@ -1,0 +1,15 @@
+---
+interface Props {
+  class?: string;
+  label?: string;
+}
+const { class: className = 'h-10 w-auto text-gold-500', label } = Astro.props;
+---
+<svg
+  viewBox="0 0 202 230"
+  class={className}
+  role={label ? 'img' : undefined}
+  aria-label={label}
+  aria-hidden={label ? undefined : 'true'}
+  focusable="false"
+><use href="#bm-leao" /></svg>

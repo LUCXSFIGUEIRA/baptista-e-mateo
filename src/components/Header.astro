@@ -1,7 +1,6 @@
 ---
-import { Image } from 'astro:assets';
-import marca from '../assets/leao-marca.png';
 import Icon from './Icon.astro';
+import LogoMark from './LogoMark.astro';
 import { wa, msgs } from '../data/site';
 
 const links = [
@@ -17,8 +16,8 @@ const links = [
   class="group fixed inset-x-0 top-0 z-40 transition-[background-color,box-shadow,backdrop-filter] duration-500 data-[scrolled]:bg-navy-900/85 data-[scrolled]:shadow-[0_1px_0_rgb(238_241_248/0.08)] data-[scrolled]:backdrop-blur-lg"
 >
   <nav class="container-page flex h-16 items-center justify-between gap-4 md:h-[4.5rem]" aria-label="Principal">
-    <a href="#inicio" class="flex items-center gap-3" aria-label="Baptista & Mateo Contabilidade, início">
-      <Image src={marca} alt="" width={40} height={40} class="size-10 rounded-[0.6rem]" loading="eager" />
+    <a href="#inicio" class="group/logo flex items-center gap-3" aria-label="Baptista & Mateo Contabilidade, início">
+      <LogoMark class="h-10 w-auto text-gold-500 transition-transform duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover/logo:scale-105" />
       <span class="flex flex-col leading-none">
         <span class="whitespace-nowrap font-brand text-[0.82rem] font-semibold tracking-[0.03em] text-ink min-[400px]:text-[0.95rem] sm:text-base">Baptista &amp; Mateo</span>
         <span class="mt-1 text-[0.6rem] font-medium uppercase tracking-[0.32em] text-gold-400">Contabilidade</span>

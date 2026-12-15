@@ -1,6 +1,5 @@
 ---
-import { Image } from 'astro:assets';
-import marca from '../assets/leao-marca.png';
+import LogoMark from './LogoMark.astro';
 import { site, wa, msgs } from '../data/site';
 import { asset } from '../data/paths';
 const a = site.address;
@@ -11,7 +10,7 @@ const year = new Date().getFullYear();
     <div class="footer__top">
       <div class="footer__brand">
         <a href="#inicio" class="flex items-center gap-3" aria-label="Baptista & Mateo Contabilidade, voltar ao início">
-          <Image src={marca} alt="" width={44} height={44} class="size-11 rounded-[0.65rem]" />
+          <LogoMark class="h-12 w-auto text-gold-500" />
           <span class="flex flex-col leading-none">
             <span class="font-brand text-lg font-semibold tracking-[0.04em] text-ink">Baptista &amp; Mateo</span>
             <span class="mt-1.5 text-[0.62rem] font-medium uppercase tracking-[0.32em] text-gold-400">Contabilidade</span>
