@@ -4,7 +4,7 @@ import Lenis from 'lenis';
 import { initUI } from './ui';
 
 declare global {
-  interface Window { __motionReady?: boolean }
+  interface Window { __motionReady?: boolean; __loaderDone?: boolean }
 }
 
 export function init() {
@@ -17,6 +17,12 @@ export function init() {
   lenis.on('scroll', ScrollTrigger.update);
   gsap.ticker.add((time) => lenis.raf(time * 1000));
   gsap.ticker.lagSmoothing(0);
+
+  // Scroll travado enquanto o loader está na tela; libera e recalcula quando ele sai
+  if (document.documentElement.classList.contains('has-loader') && !window.__loaderDone) {
+    lenis.stop();
+    window.addEventListener('bm:loaded', () => { lenis.start(); ScrollTrigger.refresh(); }, { once: true });
+  }
 
   // Âncoras internas passam pelo Lenis
   document.querySelectorAll<HTMLAnchorElement>('a[href^="#"]').forEach((a) => {

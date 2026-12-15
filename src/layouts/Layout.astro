@@ -4,6 +4,7 @@ import outfitLatin from '@fontsource-variable/outfit/files/outfit-latin-wght-nor
 import { site } from '../data/site';
 import { asset } from '../data/paths';
 import LogoSymbol from '../components/LogoSymbol.astro';
+import Loader from '../components/Loader.astro';
 
 interface Props {
   title: string;
@@ -82,7 +83,9 @@ const schema = {
       (function () {
         if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
           var d = document.documentElement;
-          d.classList.add('motion');
+          d.classList.add('motion', 'has-loader', 'is-loading');
+          // Failsafe: se o loader não rodar, libera a página junto com o fade do CSS
+          setTimeout(function () { d.classList.remove('is-loading'); }, 6500);
           setTimeout(function () { if (!window.__motionReady) d.classList.remove('motion'); }, 3500);
         }
       })();
@@ -90,6 +93,7 @@ const schema = {
   </head>
   <body class="grain overflow-x-hidden">
     <LogoSymbol />
+    <Loader />
     <a href="#conteudo" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-gold-500 focus:px-5 focus:py-3 focus:text-navy-950">Pular para o conteúdo</a>
     <slot />
     <script>

@@ -205,6 +205,23 @@ html.lenis, html.lenis body { height: auto; }
   }
 }
 
+/* Enquanto o loader está na tela: sem scroll e com a entrada do hero/botão flutuante em espera */
+html.is-loading { overflow: hidden; }
+html.is-loading .hero-in,
+html.is-loading .fab-in { animation-play-state: paused; }
+/* Com loader, o hero entra também com fade, mais longo (a cortina já cobriu o LCP) */
+@media (prefers-reduced-motion: no-preference) {
+  html.has-loader .hero-in {
+    animation-name: hero-in-reveal;
+    animation-duration: 1.4s;
+    animation-delay: calc(var(--i, 0) * 110ms);
+  }
+  @keyframes hero-in-reveal {
+    from { opacity: 0; transform: translateY(44px); }
+    to { opacity: 1; transform: none; }
+  }
+}
+
 /* Títulos de seção na serifa romana da marca (mesma do logo) */
 main h2 {
   font-family: var(--font-brand);
