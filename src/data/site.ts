@@ -4,10 +4,10 @@ export const site = {
   shortName: 'Baptista & Mateo',
   description:
     'Escritório de contabilidade em Guareí-SP. Assessoria ao MEI, abertura de empresas, departamento pessoal, imposto de renda e contabilidade consultiva. Atendimento direto pelo WhatsApp.',
-  // Número principal (Feliphe, DDD de Guareí): usado nos botões de WhatsApp
-  phoneDisplay: '(15) 99709-0817',
-  phoneE164: '+5515997090817',
-  whatsapp: '5515997090817',
+  // Número principal (João Paulo): usado nos botões de WhatsApp
+  phoneDisplay: '(11) 97085-6851',
+  phoneE164: '+5511970856851',
+  whatsapp: '5511970856851',
   instagram: 'https://www.instagram.com/baptistaemateo/',
   instagramHandle: '@baptistaemateo',
   address: {
@@ -25,8 +25,8 @@ export const site = {
   partners: ['João Paulo Baptista', 'Feliphe Mateo'],
   // WhatsApp direto de cada sócio
   contatos: [
-    { nome: 'Feliphe Mateo', display: '(15) 99709-0817', e164: '+5515997090817', whatsapp: '5515997090817' },
     { nome: 'João Paulo Baptista', display: '(11) 97085-6851', e164: '+5511970856851', whatsapp: '5511970856851' },
+    { nome: 'Feliphe Mateo', display: '(15) 99709-0817', e164: '+5515997090817', whatsapp: '5515997090817' },
   ],
 };
 
