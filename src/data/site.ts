@@ -1,0 +1,44 @@
+// Dados centrais do cliente. Tudo marcado com [CONFIRMAR] depende do cliente.
+export const site = {
+  name: 'Baptista & Mateo Contabilidade',
+  shortName: 'Baptista & Mateo',
+  description:
+    'Escritório de contabilidade em Guareí-SP. Assessoria ao MEI, abertura de empresas, departamento pessoal, imposto de renda e contabilidade consultiva. Atendimento direto pelo WhatsApp.',
+  phoneDisplay: '(15) 99707-0817',
+  phoneE164: '+5515997070817',
+  whatsapp: '5515997070817',
+  instagram: 'https://www.instagram.com/baptistaemateo/',
+  instagramHandle: '@baptistaemateo',
+  address: {
+    street: 'Praça Cel. Anibal Castanho, 326',
+    district: 'Centro',
+    city: 'Guareí',
+    state: 'SP',
+    zip: '18250-000',
+  },
+  geo: { lat: -23.372905, lng: -48.185026 },
+  mapsUrl:
+    'https://www.google.com/maps/place/Baptista+%26+Mateo+Contabilidade/@-23.372905,-48.185026,17z/data=!4m6!3m5!1s0xa136e389266b45af:0x8cc797e3f39523c7!8m2!3d-23.372905!4d-48.185026!16s%2Fg%2F11trjtknzy',
+  googleRating: '5,0',
+  hours: '[CONFIRMAR: horário de atendimento]',
+  partners: ['João Paulo Baptista', 'Feliphe Mateo'],
+};
+
+export const wa = (msg: string) =>
+  `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(msg)}`;
+
+// Mensagens pré-preenchidas por contexto
+export const msgs = {
+  geral: 'Olá! Vim pelo site e gostaria de falar com um contador.',
+  hero: 'Olá! Vim pelo site e gostaria de falar com um contador sobre a minha empresa.',
+  mei: 'Olá! Sou MEI e preciso de ajuda com a contabilidade.',
+  abrir: 'Olá! Quero abrir uma empresa e gostaria de orientação.',
+  irpf: 'Olá! Quero ajuda com a minha declaração de Imposto de Renda.',
+  dp: 'Olá! Quero saber quanto custa contratar um funcionário.',
+  consultiva: 'Olá! Quero entender como a contabilidade consultiva pode ajudar a minha empresa.',
+  fiscal: 'Olá! Preciso de ajuda com impostos e com o Simples Nacional.',
+  trocar: 'Olá! Já tenho contador e quero entender como funciona a troca.',
+  faq: 'Olá! Tenho uma dúvida que não encontrei no site.',
+  final: 'Olá! Vim pelo site e quero começar com a Baptista & Mateo.',
+  flutuante: 'Olá! Vim pelo site e gostaria de falar com um contador.',
+};

@@ -1,0 +1,32 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import ParaQuem from '../components/ParaQuem.astro';
+import Servicos from '../components/Servicos.astro';
+import Diferenciais from '../components/Diferenciais.astro';
+import ComoFunciona from '../components/ComoFunciona.astro';
+import Avaliacoes from '../components/Avaliacoes.astro';
+import Faq from '../components/Faq.astro';
+import CtaFinal from '../components/CtaFinal.astro';
+import Footer from '../components/Footer.astro';
+import WhatsAppFloat from '../components/WhatsAppFloat.astro';
+---
+<Layout
+  title="Baptista & Mateo Contabilidade | Contador em Guareí-SP"
+  description="Escritório de contabilidade em Guareí-SP: assessoria ao MEI, abertura de empresas, folha de pagamento, Imposto de Renda e contabilidade consultiva. Fale com um contador pelo WhatsApp."
+>
+  <Header />
+  <main id="conteudo" class="relative z-[2] overflow-x-clip">
+    <Hero />
+    <ParaQuem />
+    <Servicos />
+    <Diferenciais />
+    <ComoFunciona />
+    <Avaliacoes />
+    <Faq />
+    <CtaFinal />
+  </main>
+  <Footer />
+  <WhatsAppFloat />
+</Layout>

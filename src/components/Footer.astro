@@ -1,0 +1,74 @@
+---
+import { Image } from 'astro:assets';
+import marca from '../assets/leao-marca.png';
+import { site, wa, msgs } from '../data/site';
+const a = site.address;
+const year = new Date().getFullYear();
+---
+<footer class="footer">
+  <div class="container-page">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <a href="#inicio" class="flex items-center gap-3" aria-label="Baptista & Mateo Contabilidade, voltar ao início">
+          <Image src={marca} alt="" width={44} height={44} class="size-11 rounded-[0.65rem]" />
+          <span class="flex flex-col leading-none">
+            <span class="font-brand text-lg font-semibold tracking-[0.04em] text-ink">Baptista &amp; Mateo</span>
+            <span class="mt-1.5 text-[0.62rem] font-medium uppercase tracking-[0.32em] text-gold-400">Contabilidade</span>
+          </span>
+        </a>
+        <p>Nosso compromisso é com o seu sucesso.</p>
+      </div>
+      <div class="footer__col">
+        <h3>Navegue</h3>
+        <a href="#servicos">Serviços</a><a href="#diferenciais">Por que nós</a><a href="#como-funciona">Como funciona</a><a href="#avaliacoes">Avaliações</a><a href="#duvidas">Dúvidas</a>
+      </div>
+      <div class="footer__col">
+        <h3>Contato</h3>
+        <a href={wa(msgs.geral)} target="_blank" rel="noopener" data-wa="rodape">{site.phoneDisplay}</a>
+        <a href={site.instagram} target="_blank" rel="noopener">{site.instagramHandle}</a>
+      </div>
+      <div class="footer__col">
+        <h3>Endereço</h3>
+        <p>{a.street}<br />{a.district} · {a.city} - {a.state}<br />{a.zip}</p>
+      </div>
+    </div>
+    <div class="footer__big" aria-hidden="true">Baptista <em>&amp;</em> Mateo</div>
+    <div class="footer__bottom">
+      <span>© <span id="year">{year}</span> Baptista &amp; Mateo Contabilidade · <span class="confirmar">[CONFIRMAR: CNPJ]</span> · <span class="confirmar">[CONFIRMAR: CRC]</span></span>
+      <a class="footer__credit" href="https://www.zeloweb.com.br/" target="_blank" rel="noopener">Site feito com zelo por <img src="/zelo.svg" alt="Zelo" width="70" height="18"></a>
+      <a href="#inicio" class="footer__top-link">Voltar ao topo ↑</a>
+    </div>
+  </div>
+</footer>
+
+<style>
+  /* Estrutura e assinatura Zelo copiadas de studiocbeauty.com.br; cores adaptadas à paleta do cliente. */
+  .footer { background: var(--color-navy-950); color: var(--color-mist); padding: 90px 0 32px; font-size: 15px; overflow: hidden; position: relative; z-index: 2; }
+  .footer__top { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 40px; padding-bottom: 60px; border-bottom: 1px solid rgb(238 241 248 / 0.12); }
+  .footer__brand p { margin-top: 18px; max-width: 280px; }
+  .footer__col h3 { font-size: 12px; font-weight: 500; letter-spacing: .24em; text-transform: uppercase; color: var(--color-gold-400); margin-bottom: 18px; }
+  .footer__col a { display: block; padding: 3px 0; transition: color .3s; }
+  .footer__col a:hover { color: var(--color-ink); }
+  .footer__big {
+    font-family: var(--font-brand); font-weight: 500; font-size: clamp(34px, 9.6vw, 150px); line-height: 1; white-space: nowrap;
+    color: var(--color-ink); text-align: center; padding: 40px 0 20px; letter-spacing: -.01em; opacity: .9;
+  }
+  .footer__big em { color: var(--color-gold-500); font-style: normal; }
+  .footer__bottom { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 13px; padding-top: 24px; border-top: 1px solid rgb(238 241 248 / 0.12); }
+  .footer__top-link:hover { color: var(--color-ink); }
+  .footer__credit { display: inline-flex; align-items: center; gap: 10px; transition: color .3s; }
+  .footer__credit img { width: auto; height: 18px; opacity: .75; transition: opacity .3s; }
+  .footer__credit:hover { color: var(--color-ink); }
+  .footer__credit:hover img { opacity: 1; }
+
+  @media (max-width: 1100px) {
+    .footer__top { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 640px) {
+    .footer { padding-top: 64px; padding-bottom: 96px; }
+    .footer__top { grid-template-columns: 1fr; gap: 32px; }
+    .footer__col a { padding: 8px 0; }
+    .footer__bottom { flex-direction: column; align-items: flex-start; }
+    .footer__bottom a { padding: 6px 0; }
+  }
+</style>

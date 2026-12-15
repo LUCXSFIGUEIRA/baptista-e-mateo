@@ -1,0 +1,103 @@
+---
+import Icon from './Icon.astro';
+import { wa, msgs } from '../data/site';
+---
+<section id="servicos" class="relative py-20 md:py-28" aria-labelledby="servicos-titulo">
+  <div class="container-page">
+    <div data-reveal class="max-w-2xl">
+      <p class="text-[0.8rem] font-semibold uppercase tracking-[0.22em] text-gold-400">Serviços</p>
+      <h2 id="servicos-titulo" class="mt-4 text-3xl font-semibold leading-tight tracking-[-0.03em] md:text-[2.75rem]">
+        Tudo o que a sua empresa precisa, num só lugar.
+      </h2>
+    </div>
+
+    <div data-stagger class="mt-14 grid grid-flow-dense gap-4 md:grid-cols-2 lg:grid-cols-6 lg:gap-5">
+      <!-- MEI: destaque (serviço divulgado no Instagram) -->
+      <article class="group relative overflow-hidden rounded-[var(--radius-block)] bg-gold-500 p-7 text-navy-950 md:col-span-2 md:p-10 lg:col-span-4">
+        <span aria-hidden="true" class="pointer-events-none absolute -right-4 -bottom-10 select-none text-[9rem] font-extrabold leading-none tracking-[-0.06em] text-navy-950/[0.09] transition-transform duration-1000 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-x-4 md:text-[15rem]">MEI</span>
+        <div class="relative max-w-lg">
+          <Icon name="storefront-bold" class="size-9" />
+          <h3 class="mt-6 text-2xl font-semibold tracking-tight md:text-[2rem] md:leading-tight">Assessoria ao Microempreendedor Individual</h3>
+          <p class="mt-3 text-[1.05rem] leading-relaxed text-navy-900/85">
+            Organização do CNPJ, guias em dia, declaração anual e orientação para crescer sem estourar o limite do MEI.
+          </p>
+          <a href={wa(msgs.mei)} target="_blank" rel="noopener" class="btn mt-7 bg-navy-900 text-ink hover:-translate-y-0.5 hover:bg-navy-800" data-wa="servico-mei">
+            <Icon name="whatsapp-logo" class="size-5" />
+            Sou MEI e preciso de ajuda
+          </a>
+        </div>
+      </article>
+
+      <!-- IRPF -->
+      <article class="group relative flex flex-col overflow-hidden rounded-[var(--radius-block)] bg-navy-850 p-7 ring-1 ring-ink/10 transition-[transform,box-shadow] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 hover:shadow-[0_24px_50px_-24px_rgb(2_7_36/0.9)] md:p-8 lg:col-span-2">
+        <Icon name="file-text" class="size-9 text-gold-400" />
+        <h3 class="mt-6 text-xl font-semibold tracking-tight">Imposto de Renda</h3>
+        <p class="mt-2.5 leading-relaxed text-mist">Declaração completa, conferida e entregue no prazo. Sem correria na última semana.</p>
+        <a href={wa(msgs.irpf)} target="_blank" rel="noopener" class="link-arrow mt-auto pt-5" data-wa="servico-irpf">
+          Declarar com a gente <Icon name="arrow-right-bold" class="size-4" />
+        </a>
+      </article>
+
+      <!-- DP -->
+      <article class="group relative flex flex-col overflow-hidden rounded-[var(--radius-block)] bg-navy-850 p-7 ring-1 ring-ink/10 transition-[transform,box-shadow] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 hover:shadow-[0_24px_50px_-24px_rgb(2_7_36/0.9)] md:p-8 lg:col-span-2">
+        <Icon name="users-three" class="size-9 text-gold-400" />
+        <h3 class="mt-6 text-xl font-semibold tracking-tight">Folha e departamento pessoal</h3>
+        <p class="mt-2.5 leading-relaxed text-mist">Quanto custa de verdade contratar um funcionário? A gente calcula, registra e cuida da folha todo mês.</p>
+        <a href={wa(msgs.dp)} target="_blank" rel="noopener" class="link-arrow mt-auto pt-5" data-wa="servico-dp">
+          Calcular o custo <Icon name="arrow-right-bold" class="size-4" />
+        </a>
+      </article>
+
+      <!-- Consultiva: bloco largo com gradiente da marca -->
+      <article class="group relative overflow-hidden rounded-[var(--radius-block)] bg-[linear-gradient(135deg,var(--color-navy-700),var(--color-navy-850)_60%)] p-7 ring-1 ring-ink/10 md:col-span-2 md:p-10 lg:col-span-4">
+        <div aria-hidden="true" class="pointer-events-none absolute -right-20 -top-20 size-72 rounded-full bg-[radial-gradient(closest-side,rgb(191_142_50/0.28),transparent)] transition-transform duration-1000 group-hover:scale-125"></div>
+        <div class="relative grid gap-8 md:grid-cols-[1.1fr_1fr] md:items-end">
+          <div>
+            <Icon name="compass" class="size-9 text-gold-400" />
+            <h3 class="mt-6 text-2xl font-semibold tracking-tight md:text-[2rem] md:leading-tight">Contabilidade consultiva</h3>
+            <p class="mt-3 leading-relaxed text-mist">Mais do que entregar guias: a gente analisa os números com você e ajuda a tomar decisões melhores.</p>
+          </div>
+          <ul class="space-y-3 text-[0.98rem]">
+            {['Planejamento tributário', 'Escolha do regime mais vantajoso', 'Leitura simples dos resultados', 'Apoio para decisões de crescimento'].map((i) => (
+              <li class="flex items-center gap-3"><Icon name="check-circle-fill" class="size-5 shrink-0 text-gold-400" />{i}</li>
+            ))}
+          </ul>
+        </div>
+        <a href={wa(msgs.consultiva)} target="_blank" rel="noopener" class="link-arrow relative mt-6" data-wa="servico-consultiva">
+          Quero uma análise <Icon name="arrow-right-bold" class="size-4" />
+        </a>
+      </article>
+
+      <!-- Abertura -->
+      <article class="group relative flex flex-col overflow-hidden rounded-[var(--radius-block)] bg-navy-850 p-7 ring-1 ring-ink/10 transition-[transform,box-shadow] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 hover:shadow-[0_24px_50px_-24px_rgb(2_7_36/0.9)] md:p-8 lg:col-span-3">
+        <Icon name="rocket-launch" class="size-9 text-gold-400" />
+        <h3 class="mt-6 text-xl font-semibold tracking-tight">Abertura e regularização de empresas</h3>
+        <p class="mt-2.5 leading-relaxed text-mist">Abrimos seu CNPJ do jeito certo, ou colocamos em ordem a empresa que ficou com pendências.</p>
+        <a href={wa(msgs.abrir)} target="_blank" rel="noopener" class="link-arrow mt-auto pt-5" data-wa="servico-abertura">
+          Quero abrir uma empresa <Icon name="arrow-right-bold" class="size-4" />
+        </a>
+      </article>
+
+      <!-- Fiscal -->
+      <article class="group relative flex flex-col overflow-hidden rounded-[var(--radius-block)] bg-navy-850 p-7 ring-1 ring-ink/10 transition-[transform,box-shadow] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 hover:shadow-[0_24px_50px_-24px_rgb(2_7_36/0.9)] md:p-8 lg:col-span-3">
+        <Icon name="calculator" class="size-9 text-gold-400" />
+        <h3 class="mt-6 text-xl font-semibold tracking-tight">Fiscal, tributário e Simples Nacional</h3>
+        <p class="mt-2.5 leading-relaxed text-mist">Apuração de impostos, notas fiscais e obrigações acessórias em dia, para você não pagar multa nem imposto a mais.</p>
+        <a href={wa(msgs.fiscal)} target="_blank" rel="noopener" class="link-arrow mt-auto pt-5" data-wa="servico-fiscal">
+          Falar sobre impostos <Icon name="arrow-right-bold" class="size-4" />
+        </a>
+      </article>
+    </div>
+
+    <!-- CTA depois dos serviços -->
+    <div data-reveal class="mt-10 flex flex-col items-start justify-between gap-6 rounded-[var(--radius-block)] border border-dashed border-gold-500/40 p-7 md:flex-row md:items-center md:p-8">
+      <p class="max-w-xl text-lg leading-relaxed text-mist">
+        <span class="font-semibold text-ink">Não sabe por onde começar?</span> Conte a sua situação e a gente indica o caminho.
+      </p>
+      <a href={wa(msgs.geral)} target="_blank" rel="noopener" class="btn btn-gold w-full md:w-auto" data-magnetic data-wa="pos-servicos">
+        <Icon name="whatsapp-logo" class="size-5" />
+        Falar com um contador
+      </a>
+    </div>
+  </div>
+</section>

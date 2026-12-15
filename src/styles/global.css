@@ -1,0 +1,209 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/outfit/wght.css';
+@import '@fontsource/cinzel/latin-500.css';
+@import '@fontsource/cinzel/latin-600.css';
+
+/*
+  Tokens da marca Baptista & Mateo (extraídos das artes do Instagram)
+  Marinho #041D3C / #03092B, dourado #BF8E32.
+  Sistema de raios: botões em pílula, blocos 20px, detalhes internos 12px.
+*/
+@theme {
+  --color-navy-950: #020724;
+  --color-navy-900: #03092b;
+  --color-navy-850: #041d3c;
+  --color-navy-800: #0a2a52;
+  --color-navy-700: #163a6b;
+  --color-gold-300: #e6c88a;
+  --color-gold-400: #d3a64f;
+  --color-gold-500: #bf8e32;
+  --color-gold-600: #9c7226;
+  --color-ink: #eef1f8;
+  --color-mist: #b4bdd1;
+  --color-haze: #8f9ab3;
+  --color-wa: #25d366;
+
+  --font-sans: 'Outfit Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-brand: 'Cinzel', 'Times New Roman', serif;
+
+  --radius-block: 1.25rem;
+  --radius-inner: 0.75rem;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 5rem;
+  }
+  html:not(.lenis) { scroll-behavior: smooth; }
+  body {
+    background: var(--color-navy-900);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  h1, h2, h3 { text-wrap: balance; }
+  p { text-wrap: pretty; }
+  ::selection { background: var(--color-gold-500); color: var(--color-navy-900); }
+  :focus-visible {
+    outline: 2px solid var(--color-gold-400);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+}
+
+/* Lenis */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+@layer components {
+  .container-page {
+    width: 100%;
+    max-width: 80rem;
+    margin-inline: auto;
+    padding-inline: 1rem;
+  }
+  @media (min-width: 768px) { .container-page { padding-inline: 2rem; } }
+
+  /* Botões: pílula, feedback tátil */
+  .btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.625rem;
+    min-height: 3rem;
+    padding: 0.75rem 1.5rem;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 1rem;
+    line-height: 1.1;
+    white-space: nowrap;
+    transition: transform 0.45s var(--ease-out-expo), background-color 0.3s, color 0.3s, box-shadow 0.45s var(--ease-out-expo), border-color 0.3s;
+    will-change: transform;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn-gold {
+    background: var(--color-gold-500);
+    color: var(--color-navy-950);
+    box-shadow: 0 10px 30px -12px rgb(191 142 50 / 0.6), inset 0 1px 0 rgb(255 255 255 / 0.25);
+  }
+  .btn-gold:hover {
+    background: var(--color-gold-400);
+    transform: translateY(-2px);
+    box-shadow: 0 18px 40px -14px rgb(191 142 50 / 0.75), inset 0 1px 0 rgb(255 255 255 / 0.3);
+  }
+  .btn-ghost {
+    color: var(--color-ink);
+    border: 1px solid rgb(238 241 248 / 0.22);
+    background: rgb(238 241 248 / 0.03);
+  }
+  .btn-ghost:hover { border-color: var(--color-gold-400); color: var(--color-gold-300); transform: translateY(-2px); }
+  .btn .btn-icon {
+    display: grid;
+    place-items: center;
+    width: 1.875rem;
+    height: 1.875rem;
+    margin-right: -0.75rem;
+    border-radius: 999px;
+    background: rgb(3 9 43 / 0.12);
+    transition: transform 0.5s var(--ease-spring);
+  }
+  .btn-ghost .btn-icon { background: rgb(238 241 248 / 0.08); }
+  .btn:hover .btn-icon { transform: translate(2px, -1px) scale(1.08); }
+
+  .link-arrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-weight: 600;
+    color: var(--color-gold-300);
+    min-height: 2.75rem;
+  }
+  .link-arrow svg { transition: transform 0.4s var(--ease-spring); }
+  .link-arrow:hover svg { transform: translateX(4px); }
+  .link-arrow:hover { color: var(--color-gold-400); }
+
+  /* Placeholder visível para dados a confirmar com o cliente */
+  .confirmar {
+    display: inline;
+    padding: 0.05em 0.4em;
+    border-radius: 0.35rem;
+    border: 1px dashed rgb(230 200 138 / 0.7);
+    background: rgb(191 142 50 / 0.12);
+    color: var(--color-gold-300);
+    font-size: 0.85em;
+    font-weight: 500;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    letter-spacing: 0;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+
+  .grain::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.05;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+}
+
+/* Entrada do hero só com transform (não atrasa o LCP) */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-in {
+    animation: hero-in 1.1s var(--ease-out-expo) both;
+    animation-delay: calc(var(--i, 0) * 90ms);
+  }
+  @keyframes hero-in {
+    from { transform: translateY(28px); }
+    to { transform: none; }
+  }
+  .fab-in { animation: fab-in 0.9s var(--ease-spring) 0.8s backwards; }
+  @keyframes fab-in {
+    from { transform: translateY(5rem) scale(0.7); opacity: 0; }
+    to { transform: none; opacity: 1; }
+  }
+  .wa-pulse::before,
+  .wa-pulse::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 999px;
+    border: 2px solid var(--color-wa);
+    animation: wa-ring 2.8s var(--ease-out-expo) infinite;
+    pointer-events: none;
+  }
+  .wa-pulse::after { animation-delay: 1.4s; }
+  @keyframes wa-ring {
+    from { transform: scale(1); opacity: 0.7; }
+    to { transform: scale(1.6); opacity: 0; }
+  }
+}
+
+/* Estados iniciais das animações só existem quando o JS de motion carregou */
+html.motion [data-reveal]:not(.is-in) { opacity: 0; transform: translateY(32px); }
+html.motion [data-stagger] > :not(.is-in) { opacity: 0; transform: translateY(28px); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* FAQ */
+details > summary { list-style: none; }
+details > summary::-webkit-details-marker { display: none; }
+details[open] .faq-plus { transform: rotate(45deg); }

@@ -1,0 +1,97 @@
+---
+import '../styles/global.css';
+import outfitLatin from '@fontsource-variable/outfit/files/outfit-latin-wght-normal.woff2?url';
+import { site } from '../data/site';
+
+interface Props {
+  title: string;
+  description: string;
+}
+const { title, description } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const ogImage = new URL('/og.jpg', Astro.site).href;
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'AccountingService',
+  '@id': `${Astro.site}#empresa`,
+  name: site.name,
+  description: site.description,
+  url: Astro.site?.href,
+  image: ogImage,
+  logo: new URL('/apple-touch-icon.png', Astro.site).href,
+  telephone: site.phoneE164,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: site.address.street,
+    addressLocality: site.address.city,
+    addressRegion: site.address.state,
+    postalCode: site.address.zip,
+    addressCountry: 'BR',
+  },
+  geo: { '@type': 'GeoCoordinates', latitude: site.geo.lat, longitude: site.geo.lng },
+  hasMap: site.mapsUrl,
+  areaServed: [{ '@type': 'City', name: 'Guareí' }, { '@type': 'State', name: 'São Paulo' }],
+  sameAs: [site.instagram],
+  founder: site.partners.map((name) => ({ '@type': 'Person', name })),
+  knowsLanguage: 'pt-BR',
+};
+---
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content="#03092b" />
+    <meta name="robots" content="index, follow" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preload" href={outfitLatin} as="font" type="font/woff2" crossorigin />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Baptista & Mateo Contabilidade, escritório de contabilidade em Guareí-SP" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+
+    <!-- Liga os estados iniciais das animações antes do primeiro paint (com fallback) -->
+    <script is:inline>
+      (function () {
+        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          var d = document.documentElement;
+          d.classList.add('motion');
+          setTimeout(function () { if (!window.__motionReady) d.classList.remove('motion'); }, 3500);
+        }
+      })();
+    </script>
+  </head>
+  <body class="grain overflow-x-hidden">
+    <a href="#conteudo" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-gold-500 focus:px-5 focus:py-3 focus:text-navy-950">Pular para o conteúdo</a>
+    <slot />
+    <script>
+      // Motion carregado só no cliente, depois do primeiro paint, sem bloquear a renderização.
+      const start = () => import('../scripts/motion').then((m) => m.init()).catch(() => document.documentElement.classList.remove('motion'));
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        import('../scripts/ui').then((m) => m.initUI());
+      } else if ('requestIdleCallback' in window) {
+        requestIdleCallback(start, { timeout: 1200 });
+      } else {
+        setTimeout(start, 300);
+      }
+    </script>
+  </body>
+</html>

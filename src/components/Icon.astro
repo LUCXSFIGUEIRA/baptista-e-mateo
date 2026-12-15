@@ -1,0 +1,22 @@
+---
+// Ícones Phosphor renderizados como SVG inline no build (zero JS, só os ícones usados).
+import { getIconData, iconToSVG, iconToHTML, replaceIDs } from '@iconify/utils';
+import ph from '@iconify-json/ph/icons.json';
+
+interface Props {
+  name: string;
+  class?: string;
+  label?: string;
+}
+const { name, class: className = 'size-5', label } = Astro.props;
+const data = getIconData(ph as any, name);
+if (!data) throw new Error(`Ícone não encontrado: ph:${name}`);
+const { attributes, body } = iconToSVG(data, { height: 'auto' });
+const html = iconToHTML(replaceIDs(body), {
+  ...attributes,
+  class: className,
+  fill: 'currentColor',
+  ...(label ? { role: 'img', 'aria-label': label } : { 'aria-hidden': 'true', focusable: 'false' }),
+});
+---
+<Fragment set:html={html} />

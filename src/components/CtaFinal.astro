@@ -1,0 +1,55 @@
+---
+import Icon from './Icon.astro';
+import { site, wa, msgs } from '../data/site';
+const a = site.address;
+---
+<section id="contato" class="relative py-20 md:py-28" aria-labelledby="contato-titulo">
+  <div class="container-page">
+    <div data-reveal class="relative overflow-hidden rounded-[2rem] bg-navy-850 p-2 ring-1 ring-gold-500/25">
+      <div class="relative overflow-hidden rounded-[calc(2rem-0.5rem)] bg-[linear-gradient(160deg,var(--color-navy-800),var(--color-navy-900)_70%)] px-6 py-12 md:px-14 md:py-16">
+        <div aria-hidden="true" class="pointer-events-none absolute -right-32 -top-32 size-[28rem] rounded-full bg-[radial-gradient(closest-side,rgb(191_142_50/0.25),transparent)]"></div>
+
+        <div class="relative grid gap-12 lg:grid-cols-[1.2fr_1fr] lg:items-center">
+          <div>
+            <h2 id="contato-titulo" class="text-[2.2rem] font-semibold leading-[1.08] tracking-[-0.035em] md:text-5xl">
+              Sua empresa merece um contador <span class="text-gold-400">por perto</span>.
+            </h2>
+            <p class="mt-5 max-w-lg text-lg leading-relaxed text-mist">
+              Mande uma mensagem agora e converse direto com quem vai cuidar da sua contabilidade.
+            </p>
+            <a href={wa(msgs.final)} target="_blank" rel="noopener" class="btn btn-gold mt-8 w-full !min-h-14 !px-8 text-lg sm:w-auto" data-magnetic data-wa="final">
+              <Icon name="whatsapp-logo" class="size-6" />
+              Falar com um contador
+              <span class="btn-icon"><Icon name="arrow-up-right-bold" class="size-4" /></span>
+            </a>
+          </div>
+
+          <ul class="grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
+            <li class="flex gap-4 rounded-[var(--radius-inner)] bg-navy-950/50 p-5 ring-1 ring-ink/10">
+              <Icon name="map-pin" class="mt-0.5 size-6 shrink-0 text-gold-400" />
+              <div>
+                <p class="font-semibold">Endereço</p>
+                <address class="mt-1 not-italic leading-relaxed text-mist">{a.street}<br />{a.district}, {a.city}-{a.state}, {a.zip}</address>
+                <a href={site.mapsUrl} target="_blank" rel="noopener" class="link-arrow text-[0.95rem]">Como chegar <Icon name="arrow-up-right-bold" class="size-4" /></a>
+              </div>
+            </li>
+            <li class="flex gap-4 rounded-[var(--radius-inner)] bg-navy-950/50 p-5 ring-1 ring-ink/10">
+              <Icon name="clock" class="mt-0.5 size-6 shrink-0 text-gold-400" />
+              <div>
+                <p class="font-semibold">Horário</p>
+                <p class="mt-1 text-mist"><span class="confirmar">{site.hours}</span></p>
+              </div>
+            </li>
+            <li class="flex gap-4 rounded-[var(--radius-inner)] bg-navy-950/50 p-5 ring-1 ring-ink/10 sm:col-span-2 lg:col-span-1">
+              <Icon name="phone" class="mt-0.5 size-6 shrink-0 text-gold-400" />
+              <div>
+                <p class="font-semibold">WhatsApp e telefone</p>
+                <a href={`tel:${site.phoneE164}`} class="mt-1 inline-block py-1 text-mist hover:text-ink">{site.phoneDisplay}</a>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

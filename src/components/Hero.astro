@@ -1,0 +1,63 @@
+---
+import { Picture } from 'astro:assets';
+import leao from '../assets/leao.jpg';
+import Icon from './Icon.astro';
+import { wa, msgs } from '../data/site';
+---
+<section id="inicio" class="relative isolate overflow-hidden pt-24 pb-16 md:pt-28 md:pb-24 lg:min-h-[100dvh] lg:pt-32">
+  <div class="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
+    <div class="absolute -left-40 top-10 h-[38rem] w-[38rem] rounded-full bg-[radial-gradient(closest-side,rgb(22_58_107/0.75),transparent)]"></div>
+    <div class="absolute -right-24 bottom-0 h-[30rem] w-[30rem] rounded-full bg-[radial-gradient(closest-side,rgb(191_142_50/0.16),transparent)]"></div>
+  </div>
+
+  <div class="container-page grid items-center gap-12 lg:grid-cols-[1.3fr_0.8fr] lg:gap-14">
+    <div class="max-w-[46rem]">
+      <p class="hero-in mb-6 inline-flex items-center gap-2 rounded-full border border-gold-500/30 bg-gold-500/[0.07] px-3.5 py-1.5 text-[0.8rem] font-medium tracking-wide text-gold-300" style="--i:0">
+        <Icon name="map-pin-fill" class="size-4" />
+        Escritório de contabilidade em Guareí-SP
+      </p>
+      <h1 class="hero-in text-[2.6rem] font-semibold leading-[1.04] tracking-[-0.035em] text-ink sm:text-5xl lg:text-[3.6rem] xl:text-[3.9rem]" style="--i:1">
+        Contabilidade que ajuda sua empresa a <span class="text-gold-400">crescer</span>.
+      </h1>
+      <p class="hero-in mt-6 max-w-[34rem] text-lg leading-relaxed text-mist md:text-xl" style="--i:2">
+        Do MEI à empresa com funcionários: cuidamos dos números e dos prazos para você focar no que faz de melhor.
+      </p>
+      <div class="hero-in mt-9 flex flex-col gap-3 sm:flex-row sm:items-center" style="--i:3">
+        <a href={wa(msgs.hero)} target="_blank" rel="noopener" class="btn btn-gold w-full sm:w-auto" data-magnetic data-wa="hero">
+          <Icon name="whatsapp-logo" class="size-5" />
+          Falar com um contador
+          <span class="btn-icon"><Icon name="arrow-up-right-bold" class="size-4" /></span>
+        </a>
+        <a href="#servicos" class="btn btn-ghost w-full sm:w-auto">
+          Ver serviços
+          <span class="btn-icon"><Icon name="arrow-down-bold" class="size-4" /></span>
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-in relative mx-auto w-full max-w-md lg:max-w-none" style="--i:2">
+      <!-- Moldura dupla: casca externa + núcleo -->
+      <div class="rounded-[2rem] bg-ink/[0.04] p-2 ring-1 ring-ink/10">
+        <div class="relative aspect-[4/5] overflow-hidden rounded-[calc(2rem-0.5rem)] bg-navy-850 sm:aspect-[5/5] lg:aspect-[4/5]">
+          <Picture
+            src={leao}
+            formats={['avif', 'webp']}
+            alt="Leão, símbolo da Baptista & Mateo Contabilidade"
+            widths={[420, 560]}
+            pictureAttributes={{ class: 'block h-full w-full' }}
+            sizes="(min-width: 1024px) 40vw, (min-width: 640px) 28rem, 92vw"
+            loading="eager"
+            fetchpriority="high"
+            class="h-full w-full object-cover object-[50%_30%] will-change-transform"
+            data-parallax
+          />
+          <div class="absolute inset-0 bg-[linear-gradient(180deg,transparent_45%,rgb(3_9_43/0.92))]"></div>
+          <div class="absolute inset-x-0 bottom-0 p-6 md:p-8">
+            <p class="font-brand text-2xl font-semibold tracking-[0.04em] text-ink md:text-[1.7rem]">Baptista &amp; Mateo</p>
+            <p class="mt-1 text-sm text-mist">Nosso compromisso é com o seu sucesso.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

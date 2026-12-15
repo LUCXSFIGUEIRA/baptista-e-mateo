@@ -1,0 +1,71 @@
+---
+import Icon from './Icon.astro';
+import { wa, msgs } from '../data/site';
+
+const perguntas = [
+  {
+    q: 'Já tenho contador. Como funciona a troca?',
+    a: 'É mais simples do que parece. Você nos chama, a gente explica quais documentos são necessários e organiza a transição com o contador anterior, para a sua empresa não ficar descoberta no meio do caminho.',
+    cta: { label: 'Quero trocar de contador', msg: msgs.trocar },
+  },
+  {
+    q: 'Quanto custa ter a Baptista & Mateo como contador?',
+    a: 'Depende do tipo de empresa, do regime de impostos, do volume de notas e do número de funcionários. Por isso a gente entende o seu caso primeiro e envia uma proposta clara, explicando o que está incluído.',
+    confirmar: '[CONFIRMAR: informar faixa de preço ou manter "sob consulta"]',
+  },
+  {
+    q: 'MEI precisa de contador?',
+    a: 'Não é obrigatório, mas faz diferença. O contador evita erros nas notas e na declaração anual, acompanha o limite de faturamento e avisa a hora certa de passar para microempresa.',
+  },
+  {
+    q: 'Quais documentos preciso para abrir uma empresa?',
+    a: 'Em geral, RG, CPF, comprovante de endereço e a descrição da atividade que você vai exercer. Na conversa a gente passa a lista exata para o seu caso.',
+  },
+  {
+    q: 'Até quando posso declarar o Imposto de Renda?',
+    a: 'O prazo é definido pela Receita Federal todo ano e costuma ir de meados de março até o fim de maio. Quanto antes você enviar os documentos, mais tranquila fica a declaração.',
+  },
+  {
+    q: 'Vocês atendem empresas de outras cidades?',
+    a: 'Nosso escritório fica no centro de Guareí-SP, e boa parte do atendimento acontece pelo WhatsApp.',
+    confirmar: '[CONFIRMAR: atendem clientes de outras cidades/online?]',
+  },
+];
+---
+<section id="duvidas" class="relative bg-navy-950/60 py-20 md:py-28" aria-labelledby="faq-titulo">
+  <div class="container-page max-w-3xl">
+    <h2 id="faq-titulo" data-reveal class="text-3xl font-semibold leading-tight tracking-[-0.03em] md:text-[2.75rem]">
+      Dúvidas frequentes
+    </h2>
+
+    <div data-stagger class="mt-10 divide-y divide-ink/10 border-y border-ink/10">
+      {perguntas.map((p) => (
+        <details class="group py-1" name="faq">
+          <summary class="flex min-h-16 cursor-pointer items-center justify-between gap-6 py-4 text-left text-lg font-medium transition-colors hover:text-gold-300">
+            {p.q}
+            <span class="faq-plus grid size-9 shrink-0 place-items-center rounded-full ring-1 ring-ink/20 transition-[transform,background-color,color] duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-open:bg-gold-500 group-open:text-navy-950 group-open:ring-gold-500">
+              <Icon name="plus-bold" class="size-4" />
+            </span>
+          </summary>
+          <div class="pb-6 pr-12 leading-relaxed text-mist">
+            <p>{p.a}</p>
+            {p.confirmar && <p class="mt-3"><span class="confirmar">{p.confirmar}</span></p>}
+            {p.cta && (
+              <a href={wa(p.cta.msg)} target="_blank" rel="noopener" class="link-arrow mt-2" data-wa="faq-troca">
+                {p.cta.label} <Icon name="arrow-right-bold" class="size-4" />
+              </a>
+            )}
+          </div>
+        </details>
+      ))}
+    </div>
+
+    <div data-reveal class="mt-10 flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+      <p class="text-lg text-mist">Não encontrou a sua dúvida?</p>
+      <a href={wa(msgs.faq)} target="_blank" rel="noopener" class="btn btn-gold w-full sm:w-auto" data-magnetic data-wa="faq">
+        <Icon name="whatsapp-logo" class="size-5" />
+        Perguntar no WhatsApp
+      </a>
+    </div>
+  </div>
+</section>
