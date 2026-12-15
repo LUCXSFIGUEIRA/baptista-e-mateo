@@ -192,7 +192,6 @@ html.lenis, html.lenis body { height: auto; }
     0%, 100% { transform: translateY(0); }
     50% { transform: translateY(-10px); }
   }
-  .garra-risco path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: lion-draw 0.9s var(--ease-out-expo) 1.1s forwards; }
   .btn-shine::after {
     content: '';
     position: absolute;
@@ -216,9 +215,6 @@ html.lenis, html.lenis body { height: auto; }
     0%, 100% { transform: scale(1); opacity: 1; }
     50% { transform: scale(1.04); opacity: 0.6; }
   }
-  .marquee { animation: marquee 38s linear infinite; }
-  .marquee:hover { animation-play-state: paused; }
-  @keyframes marquee { to { transform: translateX(-50%); } }
   .fab-in { animation: fab-in 0.9s var(--ease-spring) 0.8s backwards; }
   @keyframes fab-in {
     from { transform: translateY(5rem) scale(0.7); opacity: 0; }
@@ -254,11 +250,6 @@ main h2 {
 .lion-stroke { display: none; }
 .lion-fill { transform-box: fill-box; transform-origin: center; }
 .lion-shine { transform: translateX(380px) skewX(-18deg); }
-
-/* Palavras alternando no título */
-.rot-word { transition: transform 0.75s var(--ease-out-expo), opacity 0.75s var(--ease-out-expo); }
-.rot-word.rot-hidden { opacity: 0; transform: translateY(105%); }
-.rot-word.rot-out { opacity: 0; transform: translateY(-105%); }
 
 /* Estados iniciais das animações só existem quando o JS de motion carregou */
 html.motion [data-reveal]:not(.is-in) { opacity: 0; transform: translateY(32px); }

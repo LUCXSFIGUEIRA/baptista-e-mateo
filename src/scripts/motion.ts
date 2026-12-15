@@ -96,22 +96,6 @@ export function init() {
     });
   }
 
-  // Palavras alternando no título (mostra para quem é o serviço)
-  const rotator = document.querySelector<HTMLElement>('[data-rotator]');
-  if (rotator) {
-    const words = Array.from(rotator.children) as HTMLElement[];
-    let i = 0;
-    setInterval(() => {
-      if (document.hidden) return;
-      const cur = words[i];
-      i = (i + 1) % words.length;
-      const next = words[i];
-      cur.classList.add('rot-out');
-      next.classList.remove('rot-hidden', 'rot-out');
-      setTimeout(() => { cur.classList.remove('rot-out'); cur.classList.add('rot-hidden'); }, 800);
-    }, 2600);
-  }
-
   // Contadores (só números reais; placeholders ficam estáticos)
   gsap.utils.toArray<HTMLElement>('[data-count]').forEach((el) => {
     const end = parseFloat(el.dataset.count || '0');
