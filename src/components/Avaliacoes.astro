@@ -2,8 +2,15 @@
 import Icon from './Icon.astro';
 import { site } from '../data/site';
 
-// [CONFIRMAR] Substituir pelas avaliações reais do Google (texto e nome exatamente como aparecem lá).
-const avaliacoes = [1, 2, 3];
+// Avaliações reais do Google, com texto e nome exatamente como aparecem lá.
+// Textos longos que o Google corta com "mais" entram como trecho, terminando em reticências.
+const avaliacoes = [
+  { nome: 'Tatiana A. M. Amaral', texto: 'Excelente profissional! Sempre educado, atencioso e muito ágil no atendimento. Responde às dúvidas com rapidez e clareza, demonstrando competência e…' },
+  { nome: 'Ricardo Machado', texto: 'A Baptista & Mateo Contabilidade é uma empresa excepcional. Seu profissionalismo, conhecimento abrangente e compromisso com a excelência são…' },
+  { nome: 'Pe', texto: 'Um atendimento de primeira,e pessoas que você pode confiar' },
+  { nome: 'Guilherme Pereira', texto: 'Rapaziada fera, entendem do assunto e são prestativos demais!!' },
+  { nome: 'Antonio Carlos', texto: 'Um serviço excelente!! Ótimo profissional' },
+];
 ---
 <section id="avaliacoes" class="relative overflow-hidden py-20 md:py-28" aria-labelledby="aval-titulo">
   <div aria-hidden="true" class="pointer-events-none absolute left-1/2 top-0 h-px w-[80%] -translate-x-1/2 bg-[linear-gradient(90deg,transparent,rgb(191_142_50/0.5),transparent)]"></div>
@@ -28,17 +35,17 @@ const avaliacoes = [1, 2, 3];
     </div>
 
     <ul data-stagger class="grid gap-4 sm:grid-cols-2">
-      {avaliacoes.map((n, i) => (
+      {avaliacoes.map((a, i) => (
         <li class:list={['flex flex-col rounded-[var(--radius-block)] bg-navy-850 p-7 ring-1 ring-ink/10', i === 0 && 'sm:col-span-2']}>
           <div class="flex gap-0.5 text-gold-400" aria-hidden="true">
             {[1, 2, 3, 4, 5].map(() => <Icon name="star-fill" class="size-4" />)}
           </div>
           <blockquote class="mt-4 text-[1.05rem] leading-relaxed text-ink">
-            <p><span class="confirmar">[CONFIRMAR: texto real da avaliação {n} do Google]</span></p>
+            <p>“{a.texto}”</p>
           </blockquote>
           <p class="mt-5 flex items-center gap-3 text-sm">
-            <span class="grid size-9 place-items-center rounded-[0.7rem] bg-gold-500/15 font-semibold text-gold-300" aria-hidden="true">G</span>
-            <span><span class="confirmar">[CONFIRMAR: nome no Google]</span><span class="block text-haze">Avaliação no Google</span></span>
+            <span class="grid size-9 place-items-center rounded-full bg-gold-500/15 font-semibold text-gold-300" aria-hidden="true">{a.nome[0]}</span>
+            <span><span class="font-semibold text-ink">{a.nome}</span><span class="block text-haze">Avaliação no Google</span></span>
           </p>
         </li>
       ))}
