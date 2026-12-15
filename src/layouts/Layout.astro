@@ -35,7 +35,7 @@ const schema = {
   },
   geo: { '@type': 'GeoCoordinates', latitude: site.geo.lat, longitude: site.geo.lng },
   hasMap: site.mapsUrl,
-  areaServed: [{ '@type': 'City', name: 'Guareí' }, { '@type': 'State', name: 'São Paulo' }],
+  areaServed: { '@type': 'Country', name: 'Brasil' },
   sameAs: [site.instagram],
   founder: site.partners.map((name) => ({ '@type': 'Person', name })),
   knowsLanguage: 'pt-BR',
@@ -65,7 +65,7 @@ const schema = {
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Baptista & Mateo Contabilidade, escritório de contabilidade em Guareí-SP" />
+    <meta property="og:image:alt" content="Baptista & Mateo Contabilidade, contabilidade online para todo o Brasil" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
