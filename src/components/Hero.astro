@@ -47,7 +47,7 @@ const iniciais = (n: string) => n.split(' ').filter((_, i, a) => i === 0 || i ==
     <!-- cartão com dados reais do escritório -->
     <aside class="hero-in relative z-[1] w-full max-w-md justify-self-start lg:justify-self-end" style="--i:4" aria-label="Sobre o escritório">
       <div class="rounded-block border border-gold-500/20 bg-navy-850/70 p-6 shadow-[0_30px_80px_-30px_rgb(2_7_36/0.9)] backdrop-blur-md md:p-7">
-        <a href={site.mapsUrl} target="_blank" rel="noopener" class="group flex items-center justify-between gap-4 border-b border-ink/10 pb-5">
+        <a href={site.googleUrl} target="_blank" rel="noopener" class="group flex items-center justify-between gap-4 border-b border-ink/10 pb-5">
           <span>
             <span class="block font-brand text-4xl font-semibold leading-none text-ink">{site.googleRating}</span>
             <span class="mt-2 flex gap-0.5 text-gold-400">{[1, 2, 3, 4, 5].map(() => <Icon name="star-fill" class="size-4" />)}</span>

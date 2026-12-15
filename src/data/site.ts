@@ -18,6 +18,8 @@ export const site = {
     zip: '18250-000',
   },
   geo: { lat: -23.372905, lng: -48.185026 },
+  // Perfil da empresa no Google (nota e avaliações)
+  googleUrl: 'https://share.google/hWZFwKprQqC1YYD37',
   mapsUrl:
     'https://www.google.com/maps/place/Baptista+%26+Mateo+Contabilidade/@-23.372905,-48.185026,17z/data=!4m6!3m5!1s0xa136e389266b45af:0x8cc797e3f39523c7!8m2!3d-23.372905!4d-48.185026!16s%2Fg%2F11trjtknzy',
   googleRating: '5,0',
