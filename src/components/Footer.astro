@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import marca from '../assets/leao-marca.png';
 import { site, wa, msgs } from '../data/site';
+import { asset } from '../data/paths';
 const a = site.address;
 const year = new Date().getFullYear();
 ---
@@ -35,7 +36,7 @@ const year = new Date().getFullYear();
     <div class="footer__big" aria-hidden="true">Baptista <em>&amp;</em> Mateo</div>
     <div class="footer__bottom">
       <span>© <span id="year">{year}</span> Baptista &amp; Mateo Contabilidade · <span class="confirmar">[CONFIRMAR: CNPJ]</span> · <span class="confirmar">[CONFIRMAR: CRC]</span></span>
-      <a class="footer__credit" href="https://www.zeloweb.com.br/" target="_blank" rel="noopener">Site feito com zelo por <img src="/zelo.svg" alt="Zelo" width="70" height="18"></a>
+      <a class="footer__credit" href="https://www.zeloweb.com.br/" target="_blank" rel="noopener">Site feito com zelo por <img src={asset('zelo.svg')} alt="Zelo" width="70" height="18"></a>
       <a href="#inicio" class="footer__top-link">Voltar ao topo ↑</a>
     </div>
   </div>

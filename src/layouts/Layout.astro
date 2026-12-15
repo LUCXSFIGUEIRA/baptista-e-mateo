@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import outfitLatin from '@fontsource-variable/outfit/files/outfit-latin-wght-normal.woff2?url';
 import { site } from '../data/site';
+import { asset } from '../data/paths';
 
 interface Props {
   title: string;
@@ -9,7 +10,9 @@ interface Props {
 }
 const { title, description } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
-const ogImage = new URL('/og.jpg', Astro.site).href;
+const ogImage = new URL(asset('og.jpg'), Astro.site).href;
+// Prévias (GitHub Pages) não devem ser indexadas enquanto houver dados [CONFIRMAR]
+const noindex = import.meta.env.PUBLIC_NOINDEX === 'true';
 
 const schema = {
   '@context': 'https://schema.org',
@@ -17,9 +20,9 @@ const schema = {
   '@id': `${Astro.site}#empresa`,
   name: site.name,
   description: site.description,
-  url: Astro.site?.href,
+  url: canonical,
   image: ogImage,
-  logo: new URL('/apple-touch-icon.png', Astro.site).href,
+  logo: new URL(asset('apple-touch-icon.png'), Astro.site).href,
   telephone: site.phoneE164,
   address: {
     '@type': 'PostalAddress',
@@ -46,9 +49,9 @@ const schema = {
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <meta name="theme-color" content="#03092b" />
-    <meta name="robots" content="index, follow" />
-    <link rel="icon" type="image/png" href="/favicon.png" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="robots" content={noindex ? 'noindex, nofollow' : 'index, follow'} />
+    <link rel="icon" type="image/png" href={asset('favicon.png')} />
+    <link rel="apple-touch-icon" href={asset('apple-touch-icon.png')} />
     <link rel="preload" href={outfitLatin} as="font" type="font/woff2" crossorigin />
 
     <meta property="og:type" content="website" />
