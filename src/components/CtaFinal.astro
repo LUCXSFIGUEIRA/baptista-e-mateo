@@ -1,7 +1,17 @@
 ---
 import Icon from './Icon.astro';
+import { Image } from 'astro:assets';
 import { site, wa, msgs } from '../data/site';
+import mapa from '../assets/mapa.png';
 const a = site.address;
+const { lat, lng } = site.geo;
+const nome = encodeURIComponent(site.name);
+// Abre o endereço direto no app de navegação de cada pessoa
+const rotas = [
+  { label: 'Google Maps', icon: 'google-logo', href: site.mapsUrl },
+  { label: 'Waze', icon: 'navigation-arrow-fill', href: `https://waze.com/ul?ll=${lat},${lng}&navigate=yes` },
+  { label: 'Apple Maps', icon: 'apple-logo', href: `https://maps.apple.com/?q=${nome}&ll=${lat},${lng}&daddr=${lat},${lng}` },
+];
 ---
 <section id="contato" class="relative py-20 md:py-28" aria-labelledby="contato-titulo">
   <div class="container-page">
@@ -50,6 +60,27 @@ const a = site.address;
               </div>
             </li>
           </ul>
+        </div>
+
+        <!-- mapa: imagem leve (sem iframe) que abre no app de GPS -->
+        <div class="relative mt-12 overflow-hidden rounded-[var(--radius-block)] ring-1 ring-ink/10">
+          <a href={site.mapsUrl} target="_blank" rel="noopener" class="group block" aria-label={`Abrir ${a.street}, ${a.city}-${a.state} no Google Maps`}>
+            <Image src={mapa} alt={`Mapa do centro de ${a.city}-${a.state} com a localização do escritório na ${a.street}`} widths={[480, 800, 1200]} sizes="(min-width: 1280px) 1100px, 100vw" class="aspect-[4/3] h-auto w-full object-cover sm:aspect-[16/10] transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03] md:aspect-[16/7]" loading="lazy" />
+          </a>
+          <div class="flex flex-col gap-4 border-t border-ink/10 bg-navy-950/70 p-5 md:flex-row md:items-center md:justify-between md:px-7">
+            <p class="text-mist"><span class="font-semibold text-ink">Como chegar:</span> abra no seu app de GPS</p>
+            <ul class="grid gap-2 sm:grid-cols-3 md:flex">
+              {rotas.map((r) => (
+                <li>
+                  <a href={r.href} target="_blank" rel="noopener" class="btn btn-ghost !min-h-11 w-full !gap-2 !px-3 text-[0.88rem] md:!px-4" data-rota={r.label}>
+                    <Icon name={r.icon} class="size-4 shrink-0" />
+                    {r.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <p class="absolute right-2 top-2 rounded bg-navy-950/70 px-1.5 py-0.5 text-[0.65rem] text-mist">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" class="underline">OpenStreetMap</a></p>
         </div>
       </div>
     </div>
