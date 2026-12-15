@@ -3,7 +3,7 @@ export const site = {
   name: 'Baptista & Mateo Contabilidade',
   shortName: 'Baptista & Mateo',
   description:
-    'Contabilidade online para todo o Brasil, com escritório em Guareí-SP. Assessoria ao MEI, abertura de empresas, departamento pessoal, imposto de renda e contabilidade consultiva. Atendimento direto pelo WhatsApp.',
+    'Escritório de contabilidade em Guareí-SP, atendendo empresas de todo o Brasil. Assessoria ao MEI, abertura de empresas, departamento pessoal, imposto de renda e contabilidade consultiva. Atendimento direto pelo WhatsApp.',
   // Número principal (João Paulo): usado nos botões de WhatsApp
   phoneDisplay: '(11) 97085-6851',
   phoneE164: '+5511970856851',
