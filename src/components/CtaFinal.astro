@@ -43,8 +43,10 @@ const a = site.address;
             <li class="flex gap-4 rounded-[var(--radius-inner)] bg-navy-950/50 p-5 ring-1 ring-ink/10 sm:col-span-2 lg:col-span-1">
               <Icon name="phone" class="mt-0.5 size-6 shrink-0 text-gold-400" />
               <div>
-                <p class="font-semibold">WhatsApp e telefone</p>
-                <a href={`tel:${site.phoneE164}`} class="mt-1 inline-block py-1 text-mist hover:text-ink">{site.phoneDisplay}</a>
+                <p class="font-semibold">WhatsApp dos sócios</p>
+                {site.contatos.map((c) => (
+                  <a href={wa(msgs.final, c.whatsapp)} target="_blank" rel="noopener" class="mt-1 block py-1 text-mist hover:text-ink" data-wa={`contato-${c.whatsapp}`}>{c.display} <span class="text-haze">· {c.nome.split(' ')[0]}</span></a>
+                ))}
               </div>
             </li>
           </ul>

@@ -24,7 +24,9 @@ const year = new Date().getFullYear();
       </div>
       <div class="footer__col">
         <h3>Contato</h3>
-        <a href={wa(msgs.geral)} target="_blank" rel="noopener" data-wa="rodape">{site.phoneDisplay}</a>
+        {site.contatos.map((c) => (
+          <a href={wa(msgs.geral, c.whatsapp)} target="_blank" rel="noopener" data-wa={`rodape-${c.whatsapp}`}>{c.display} · {c.nome.split(' ')[0]}</a>
+        ))}
         <a href={site.instagram} target="_blank" rel="noopener">{site.instagramHandle}</a>
       </div>
       <div class="footer__col">
