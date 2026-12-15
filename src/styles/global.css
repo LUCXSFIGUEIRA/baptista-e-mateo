@@ -168,30 +168,6 @@ html.lenis, html.lenis body { height: auto; }
     from { transform: translateY(28px); }
     to { transform: none; }
   }
-  /* Leão do hero: traço dourado se desenha, ouro preenche, brilho passa */
-  .lion-art .lion-stroke {
-    display: inline;
-    stroke-dasharray: 1;
-    stroke-dashoffset: 1;
-    animation: lion-draw 2.2s cubic-bezier(0.65, 0, 0.35, 1) 0.2s forwards, lion-stroke-out 0.9s ease 2.3s forwards;
-  }
-  .lion-fill { animation: lion-fill 1.3s var(--ease-out-expo) 1.5s both; }
-  .lion-shine { animation: lion-shine 7s ease-in-out 2.6s infinite; }
-  .lion-art { animation: lion-float 8s ease-in-out 3s infinite; }
-  @keyframes lion-draw { to { stroke-dashoffset: 0; } }
-  @keyframes lion-stroke-out { to { opacity: 0; } }
-  @keyframes lion-fill {
-    from { opacity: 0; transform: scale(0.985); }
-    to { opacity: 1; transform: none; }
-  }
-  @keyframes lion-shine {
-    0% { transform: translateX(0) skewX(-18deg); }
-    22%, 100% { transform: translateX(380px) skewX(-18deg); }
-  }
-  @keyframes lion-float {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-10px); }
-  }
   .btn-shine::after {
     content: '';
     position: absolute;
@@ -206,14 +182,6 @@ html.lenis, html.lenis body { height: auto; }
   @keyframes btn-shine {
     0% { background-position: 130% 0; }
     25%, 100% { background-position: -30% 0; }
-  }
-  .hero-ring-dash { animation: ring-spin 90s linear infinite; }
-  .hero-ring { animation: ring-breathe 6s ease-in-out infinite; }
-  /* Tailwind 4 posiciona com a propriedade `translate`; aqui só rotação/escala */
-  @keyframes ring-spin { to { transform: rotate(360deg); } }
-  @keyframes ring-breathe {
-    0%, 100% { transform: scale(1); opacity: 1; }
-    50% { transform: scale(1.04); opacity: 0.6; }
   }
   .fab-in { animation: fab-in 0.9s var(--ease-spring) 0.8s backwards; }
   @keyframes fab-in {
@@ -245,11 +213,6 @@ main h2 {
   line-height: 1.14;
   font-size: clamp(1.7rem, 1.1rem + 2.2vw, 2.55rem);
 }
-
-/* Estado estático (sem animação): leão já preenchido, traço e brilho ocultos */
-.lion-stroke { display: none; }
-.lion-fill { transform-box: fill-box; transform-origin: center; }
-.lion-shine { transform: translateX(380px) skewX(-18deg); }
 
 /* Estados iniciais das animações só existem quando o JS de motion carregou */
 html.motion [data-reveal]:not(.is-in) { opacity: 0; transform: translateY(32px); }
