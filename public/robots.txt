@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.baptistaemateo.com.br/sitemap.xml
+Sitemap: https://baptistaemateo.com.br/sitemap.xml
