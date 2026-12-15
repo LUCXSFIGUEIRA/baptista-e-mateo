@@ -1,7 +1,12 @@
 ---
 import Icon from './Icon.astro';
 import LogoMark from './LogoMark.astro';
+import { Image } from 'astro:assets';
 import { wa, msgs, site } from '../data/site';
+import fotoJoao from '../assets/joao-paulo.png';
+import fotoFeliphe from '../assets/feliphe-mateo.jpg';
+
+const fotos: Record<string, ImageMetadata> = { 'João Paulo Baptista': fotoJoao, 'Feliphe Mateo': fotoFeliphe };
 
 const iniciais = (n: string) => n.split(' ').filter((_, i, a) => i === 0 || i === a.length - 1).map((p) => p[0]).join('');
 ---
@@ -57,7 +62,11 @@ const iniciais = (n: string) => n.split(' ').filter((_, i, a) => i === 0 || i ==
           {site.contatos.map((c) => (
             <li>
               <a href={wa(msgs.geral, c.whatsapp)} target="_blank" rel="noopener" class="group flex items-center gap-3" data-wa={`hero-${c.whatsapp}`}>
-                <span class="grid size-10 shrink-0 place-items-center rounded-full border border-gold-500/40 bg-gold-500/10 font-brand text-sm font-semibold text-gold-300" aria-hidden="true">{iniciais(c.nome)}</span>
+                {fotos[c.nome] ? (
+                  <Image src={fotos[c.nome]} alt="" width={40} height={40} densities={[1, 2]} class="size-10 shrink-0 rounded-full object-cover ring-1 ring-gold-500/50" />
+                ) : (
+                  <span class="grid size-10 shrink-0 place-items-center rounded-full border border-gold-500/40 bg-gold-500/10 font-brand text-sm font-semibold text-gold-300" aria-hidden="true">{iniciais(c.nome)}</span>
+                )}
                 <span class="flex flex-col">
                   <span class="font-medium text-ink">{c.nome}</span>
                   <span class="flex items-center gap-1.5 text-sm text-mist transition-colors group-hover:text-gold-300"><Icon name="whatsapp-logo" class="size-3.5 text-gold-400" />{c.display}</span>
