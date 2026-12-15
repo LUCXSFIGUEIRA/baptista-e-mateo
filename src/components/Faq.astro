@@ -32,38 +32,40 @@ const perguntas = [
   },
 ];
 ---
-<section id="duvidas" class="papel relative pb-20 md:pb-28" aria-labelledby="faq-titulo">
-  <div class="container-page grid gap-12 border-t-2 border-tinta pt-14 lg:grid-cols-[0.75fr_1.25fr] lg:gap-16 lg:pt-20">
-    <div>
-      <h2 id="faq-titulo">Dúvidas frequentes.</h2>
-      <p class="mt-5 max-w-sm leading-relaxed text-slate">Não encontrou a sua? Pergunte direto para os sócios.</p>
-      <a href={wa(msgs.faq)} target="_blank" rel="noopener" class="btn btn-tinta mt-6 w-full sm:w-auto" data-wa="faq">
-        <Icon name="whatsapp-logo" class="size-5" />
-        Perguntar no WhatsApp
-      </a>
-    </div>
+<section id="duvidas" class="relative bg-navy-950/60 py-20 md:py-28" aria-labelledby="faq-titulo">
+  <div class="container-page max-w-3xl">
+    <h2 id="faq-titulo" data-reveal class="text-3xl font-semibold leading-tight tracking-[-0.03em] md:text-[2.75rem]">
+      Dúvidas frequentes
+    </h2>
 
-    <div class="border-t border-rule">
+    <div data-stagger class="mt-10 divide-y divide-ink/10 border-y border-ink/10">
       {perguntas.map((p) => (
-        <details class="group border-b border-rule" name="faq">
-          <summary class="flex min-h-16 cursor-pointer items-center justify-between gap-6 py-5 text-left text-lg font-semibold">
+        <details class="group py-1" name="faq">
+          <summary class="flex min-h-16 cursor-pointer items-center justify-between gap-6 py-4 text-left text-lg font-medium transition-colors hover:text-gold-300">
             {p.q}
-            <span class="faq-plus grid size-8 shrink-0 place-items-center text-gold-700 transition-transform duration-300" aria-hidden="true">
+            <span class="faq-plus grid size-9 shrink-0 place-items-center rounded-full ring-1 ring-ink/20 transition-[transform,background-color,color] duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-open:bg-gold-500 group-open:text-navy-950 group-open:ring-gold-500">
               <Icon name="plus-bold" class="size-4" />
             </span>
           </summary>
-          <div class="pb-7 pr-12 leading-relaxed text-slate">
+          <div class="pb-6 pr-12 leading-relaxed text-mist">
             <p>{p.a}</p>
             {p.confirmar && <p class="mt-3"><span class="confirmar">{p.confirmar}</span></p>}
             {p.cta && (
-              <a href={wa(p.cta.msg)} target="_blank" rel="noopener" class="link-acao mt-2 text-gold-700" data-wa="faq-troca">
-                <Icon name="whatsapp-logo" class="size-4" />
-                {p.cta.label}
+              <a href={wa(p.cta.msg)} target="_blank" rel="noopener" class="link-arrow mt-2" data-wa="faq-troca">
+                {p.cta.label} <Icon name="arrow-right-bold" class="size-4" />
               </a>
             )}
           </div>
         </details>
       ))}
+    </div>
+
+    <div data-reveal class="mt-10 flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+      <p class="text-lg text-mist">Não encontrou a sua dúvida?</p>
+      <a href={wa(msgs.faq)} target="_blank" rel="noopener" class="btn btn-gold w-full sm:w-auto" data-magnetic data-wa="faq">
+        <Icon name="whatsapp-logo" class="size-5" />
+        Perguntar no WhatsApp
+      </a>
     </div>
   </div>
 </section>

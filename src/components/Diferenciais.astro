@@ -1,50 +1,64 @@
 ---
+import Icon from './Icon.astro';
 import { site } from '../data/site';
 
-const iniciais = (n: string) => n.split(' ').filter((_, i, a) => i === 0 || i === a.length - 1).map((p) => p[0]).join('');
-
 const itens = [
-  { title: 'Atendimento pelo WhatsApp', text: 'Tire dúvidas e envie documentos pelo celular, sem precisar sair do seu trabalho.' },
-  { title: 'Orientação, não só guias', text: 'Além das obrigações, você recebe orientação para decidir com base nos números da sua empresa.' },
-  { title: 'Escritório no centro de Guareí', text: 'Quando preferir conversar pessoalmente, é só passar na Praça Cel. Anibal Castanho.' },
+  {
+    icon: 'handshake',
+    title: 'Você fala direto com os sócios',
+    text: `${site.partners[0]} e ${site.partners[1]} acompanham cada cliente. Nada de central de atendimento.`,
+  },
+  {
+    icon: 'chart-line-up',
+    title: 'Contabilidade consultiva',
+    text: 'Além das obrigações, você recebe orientação para decidir com base nos números da sua empresa.',
+  },
+  {
+    icon: 'chat-circle-text',
+    title: 'Atendimento pelo WhatsApp',
+    text: 'Tire dúvidas e envie documentos pelo celular, sem precisar sair do seu trabalho.',
+  },
+  {
+    icon: 'map-pin-area',
+    title: 'Escritório no centro de Guareí',
+    text: 'Quando preferir conversar pessoalmente, é só passar por aqui. Entrada acessível.',
+  },
 ];
 ---
-<section id="diferenciais" class="relative bg-navy-900 py-20 md:py-28" aria-labelledby="dif-titulo">
-  <div class="container-page">
-    <div class="grid gap-12 lg:grid-cols-[1fr_1fr] lg:items-end">
-      <h2 id="dif-titulo" class="max-w-xl">Quem cuida da sua contabilidade.</h2>
-      <p class="max-w-md text-lg leading-relaxed text-mist lg:justify-self-end">
-        Aqui não tem central de atendimento. Os próprios sócios acompanham cada cliente, do primeiro contato à entrega.
-      </p>
+<section id="diferenciais" class="relative bg-navy-950/60 py-20 md:py-28" aria-labelledby="dif-titulo">
+  <div class="container-page grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
+    <div class="lg:sticky lg:top-28 lg:self-start">
+      <h2 id="dif-titulo" data-reveal class="text-3xl font-semibold leading-tight tracking-[-0.03em] md:text-[2.75rem]">
+        Por que confiar a sua empresa à Baptista &amp; Mateo.
+      </h2>
+      <dl data-reveal class="mt-10 grid grid-cols-3 gap-4 border-t border-ink/10 pt-8">
+        <div>
+          <dt class="text-sm text-haze">Nota no Google</dt>
+          <dd class="mt-1 flex items-baseline gap-1 text-4xl font-semibold tracking-tight text-gold-400 tabular-nums md:text-5xl">
+            <span data-count="5" data-decimals="1">{site.googleRating}</span>
+          </dd>
+        </div>
+        <div>
+          <dt class="text-sm text-haze">Anos de experiência</dt>
+          <dd class="mt-2 text-sm leading-snug"><span class="confirmar">[CONFIRMAR: anos de experiência]</span></dd>
+        </div>
+        <div>
+          <dt class="text-sm text-haze">Clientes atendidos</dt>
+          <dd class="mt-2 text-sm leading-snug"><span class="confirmar">[CONFIRMAR: nº de clientes]</span></dd>
+        </div>
+      </dl>
     </div>
 
-    <ul class="mt-14 grid gap-10 sm:grid-cols-2">
-      {site.partners.map((n) => (
-        <li class="flex items-center gap-6">
-          <span class="selo grid size-24 shrink-0 place-items-center rounded-full font-brand text-2xl font-semibold text-gold-300 md:size-28 md:text-3xl" aria-hidden="true">{iniciais(n)}</span>
-          <span>
-            <span class="block font-brand text-xl font-semibold text-ink md:text-2xl">{n}</span>
-            <span class="mt-1 block text-mist">Sócio</span>
+    <ul data-stagger class="grid gap-4 sm:grid-cols-2">
+      {itens.map((d, i) => (
+        <li class:list={['group rounded-[var(--radius-block)] bg-navy-850 p-7 ring-1 ring-ink/10 transition-[transform,box-shadow,background-color] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 hover:bg-navy-800 hover:shadow-[0_24px_50px_-24px_rgb(2_7_36/0.9)]', i % 2 === 1 && 'sm:mt-10 sm:-mb-10']}>
+          <span class="grid size-12 place-items-center rounded-[0.9rem] bg-gold-500/10 text-gold-400 ring-1 ring-gold-500/25 transition-transform duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:scale-110">
+            <Icon name={d.icon} class="size-6" />
           </span>
+          <h3 class="mt-5 text-xl font-semibold tracking-tight">{d.title}</h3>
+          <p class="mt-2.5 leading-relaxed text-mist">{d.text}</p>
         </li>
       ))}
     </ul>
-
-    <dl class="mt-16 grid gap-x-10 gap-y-8 border-t border-gold-500/30 pt-10 md:grid-cols-3">
-      {itens.map((d) => (
-        <div>
-          <dt class="text-lg font-bold text-ink">{d.title}</dt>
-          <dd class="mt-2 leading-relaxed text-mist">{d.text}</dd>
-        </div>
-      ))}
-    </dl>
   </div>
 </section>
-
-<style>
-  /* Monograma em selo: anel duplo dourado */
-  .selo {
-    border: 1px solid rgb(191 142 50 / 0.7);
-    box-shadow: inset 0 0 0 5px var(--color-navy-900), inset 0 0 0 6px rgb(191 142 50 / 0.35);
-  }
-</style>
